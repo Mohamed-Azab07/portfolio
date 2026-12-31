@@ -1,0 +1,18 @@
+{{ define "main" }}
+<article>
+  {{ with .Parent }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+  <h1>{{ .Title }}</h1>
+  {{ if eq .Section "publications" }}
+    {{ if not (and .Params.paper .Params.authors .Params.venue) }}{{ if not .Draft }}{{ errorf "Missing publication metadata in %s" .File.Path }}{{ end }}{{ end }}
+    <p>{{ .Params.authors }}<br><em>{{ .Params.venue }}</em> · {{ .Params.issue }} · {{ .Date.Format "2006" }}</p>
+  {{ end }}
+  {{ .Content }}
+  <div class="actions">
+    {{ with .Params.paper }}<a class="button" href="{{ . }}">Read paper →</a>{{ end }}
+    {{ with .Params.code }}<a class="button" href="{{ . }}">Project on GitHub →</a>{{ end }}
+    {{ with .Params.project }}<a href="{{ relref $ . }}">Related research →</a>{{ end }}
+  </div>
+  {{ $papers := where (where site.RegularPages "Section" "publications") "Params.project" .Path }}
+  {{ with $papers }}<h2>Related publications</h2>{{ range . }}{{ partial "entry.html" . }}{{ end }}{{ end }}
+</article>
+{{ end }}

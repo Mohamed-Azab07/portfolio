@@ -1,0 +1,6 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1><p>{{ .Description }}</p>
+{{ $items := .RegularPages.ByWeight }}
+{{ if eq .Section "publications" }}{{ $items = .RegularPages.ByDate.Reverse }}{{ end }}
+{{ range $items }}{{ partial "entry.html" . }}{{ end }}
+{{ end }}

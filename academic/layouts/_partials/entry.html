@@ -1,0 +1,5 @@
+<a class="entry" href="{{ .RelPermalink }}">
+  <span class="label">{{ if eq .Section "publications" }}{{ .Date.Format "2006" }}{{ else }}{{ .Params.label }}{{ end }}</span>
+  <div><h3>{{ .Title }}</h3>{{ if .Params.venue }}{{ .Params.venue }} · {{ .Params.issue }}{{ else }}{{ .Description }}{{ end }}</div>
+  <span aria-hidden="true">→</span>
+</a>

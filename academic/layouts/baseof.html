@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+  <meta name="description" content="{{ or .Description (.Summary | plainify | truncate 155) }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ with resources.Get "site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="{{ site.Home.RelPermalink }}"><svg width="37" height="32" viewBox="0 0 37 32" aria-hidden="true"><path d="M0 17H8L12 10L16 28L21 3L25 20L29 14L32 17H37" stroke="currentColor" fill="none" stroke-width="2.4" stroke-linejoin="round"/></svg>{{ site.Title }}</a>
+  <nav>{{ range site.Menus.main }}<a href="{{ .URL }}" {{ if $.IsMenuCurrent "main" . }}aria-current="page"{{ else if and (not .Page.IsHome) (.Page.IsAncestor $) }}aria-current="true"{{ end }}>{{ .Name }}</a>{{ end }}</nav>
+</header>
+<main id="main">{{ block "main" . }}{{ end }}</main>
+<footer><span>{{ site.Title }} · {{ site.Params.institution }}</span><div><a href="{{ site.Params.orcid }}">ORCID →</a> <a href="{{ site.Params.github }}">GitHub →</a></div></footer>
+</body></html>

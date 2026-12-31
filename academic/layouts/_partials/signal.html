@@ -1,0 +1,13 @@
+<figure>
+<svg viewBox="0 0 520 340" role="img" aria-label="Illustration of layered ECG traces">
+<defs>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#cabfae"/></pattern>
+  <path id="beat" d="M0 0 Q28 -3 46 0 C68 3 68 -17 84 -16 S99 2 117 0 L140 0 Q146 0 151 12 L161 -122 Q164 -147 166 -118 L177 44 Q179 53 182 38 L190 2 C212 7 232 -39 260 -36 S292 -1 320 0 Q343 2 368 0"/>
+</defs>
+<rect width="520" height="340" fill="url(#grid)"/>
+{{ range seq 0 21 }}
+<use href="#beat" transform="translate({{ add 6 (mul . 6.6) }} {{ sub 282 (mul . 6.6) }})" fill="none" stroke="rgb({{ add 62 (mul . 8) }},{{ add 44 (mul . 2) }},39)" stroke-width="1.65"/>
+{{ end }}
+</svg>
+<figcaption>Fig. 01 &nbsp; / &nbsp; ECG morphology · Illustration</figcaption>
+</figure>

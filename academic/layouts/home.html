@@ -1,0 +1,17 @@
+{{ define "main" }}
+<section class="hero">
+  <div>
+    <div class="label">{{ site.Params.role }} · {{ site.Params.institution }}</div>
+    <h1>{{ site.Title }}<span>.</span></h1>
+    {{ .Content }}
+    <div class="actions"><a class="button" href="{{ relref . "/research" }}">Explore research →</a><a href="{{ site.Params.orcid }}">ORCID →</a></div>
+  </div>
+  {{ partial "signal.html" . }}
+</section>
+{{ with site.GetPage "/publications" }}
+<section>
+  <div class="heading"><h2>Selected publications</h2><a href="{{ .RelPermalink }}">All publications →</a></div>
+  {{ range first 2 .RegularPages.ByDate.Reverse }}{{ partial "entry.html" . }}{{ end }}
+</section>
+{{ end }}
+{{ end }}
